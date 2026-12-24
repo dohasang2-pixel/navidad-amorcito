@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#03121b">
+  <title>Mi Amorcito ♡ | Navidad 2026</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6'%3E%3Cpath fill='%23ff8fca' d='M0 1h2V0h1v1h1V0h1v1h2v2H6v1H5v1H4v1H3V5H2V4H1V3H0z'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pink: #ff8fca;
+      --hot-pink: #ff45a5;
+      --silver: #e8edff;
+      --night: #03121b;
+      --green: #087b50;
+      --font-romantic: "Great Vibes", "URW Chancery L", "Apple Chancery", "Segoe Script", cursive;
+      --font-reading: "Cormorant Garamond", Georgia, serif;
+      --font-pixel-ui: "Silkscreen", "Press Start 2P", monospace;
+      --font-complement: "Silkscreen", "Press Start 2P", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #fff;
+      font-family: var(--font-romantic);
+      font-synthesis: none;
+      background-color: var(--night);
+      background:
+        radial-gradient(ellipse at 50% 30%, rgba(5, 75, 67, .2), transparent 48%),
+        radial-gradient(ellipse at 88% 62%, rgba(12, 39, 78, .18), transparent 50%),
+        linear-gradient(180deg, #03121b, #061522 58%, #03121b);
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 15% 20%, #fff 50%, transparent 55%),
+        radial-gradient(2px 2px at 80% 15%, #e9dfff 50%, transparent 55%),
+        radial-gradient(2px 2px at 40% 65%, #fff 50%, transparent 55%),
+        radial-gradient(2px 2px at 90% 75%, #ffd5ef 50%, transparent 55%),
+        radial-gradient(2px 2px at 25% 90%, #fff 50%, transparent 55%);
+      background-size: 230px 220px;
+      opacity: .65;
+      animation: starTwinkle 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes starTwinkle {
+      from { opacity: .25; }
+      to { opacity: .8; }
+    }
+
+    #snow-back,
+    #snow,
+    #hearts {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    #snow-back {
+      z-index: 1;
+    }
+
+    #snow {
+      z-index: 4;
+    }
+
+    #hearts {
+      z-index: 5;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -15px;
+      width: 5px;
+      height: 5px;
+      background: #f4f3ff;
+      box-shadow: 0 0 7px #d9e6ff, 0 0 12px #fff;
+      opacity: .85;
+      animation: snowFall linear forwards;
+    }
+
+    #snow-back .snowflake {
+      opacity: .48;
+      filter: blur(.35px);
+    }
+
+    @keyframes snowFall {
+      to {
+        transform: translate3d(var(--drift), 110vh, 0) rotate(180deg);
+        opacity: .15;
+      }
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -48px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      grid-template-rows: repeat(6, 1fr);
+      width: var(--heart-size);
+      height: calc(var(--heart-size) * .86);
+      filter: drop-shadow(0 0 5px var(--heart-color)) drop-shadow(0 0 12px var(--heart-color));
+      animation: heartFloat var(--heart-duration) ease-in-out forwards;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .heart-pixel {
+      background: var(--heart-color);
+    }
+
+    @keyframes heartFloat {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(-8deg);
+        opacity: 0;
+      }
+      12% { opacity: .9; }
+      50% { transform: translate3d(calc(var(--heart-drift) * .5), -55vh, 0) rotate(5deg); }
+      82% { opacity: .78; }
+      100% {
+        transform: translate3d(var(--heart-drift), -112vh, 0) rotate(12deg);
+        opacity: 0;
+      }
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      width: min(92%, 650px);
+      margin: auto;
+      padding: 38px 0 35px;
+      text-align: center;
+    }
+
+    .tiny-label {
+      color: #d6c8f7;
+      font-family: var(--font-complement);
+      font-size: 8px;
+      letter-spacing: 2px;
+      line-height: 2;
+      text-shadow: 0 0 9px #c7b4ff;
+    }
+
+    .pixel-title-wrap { margin: 12px auto 4px; width: 100%; line-height: 1; font-size: 0; }
+    #pixelTitle { display:block; width:100%; height:auto; image-rendering:pixelated;
+      filter:drop-shadow(0 0 5px rgba(255,248,224,.72)) drop-shadow(0 0 15px rgba(255,207,116,.24)); }
+
+    .subtitle {
+      font-family: var(--font-romantic);
+      color: #ffc5e7;
+      font-size: clamp(28px, 5vw, 36px);
+      letter-spacing: 1px;
+      text-shadow: 0 0 8px rgba(255,101,187,.7), .5px 0 #ffb4d7;
+    }
+
+    .tree-area {
+      width: min(100%, 460px);
+      max-width: 92vw;
+      margin: 16px auto 0;
+      position: relative;
+      filter: drop-shadow(0 0 17px rgba(0,255,160,.24));
+    }
+
+    #christmasTree {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 14 / 17;
+      image-rendering: pixelated;
+    }
+
+    .tree-caption {
+      margin-top: -3px;
+      font-family: var(--font-complement);
+      color: #d8ffe9;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-shadow: 0 0 10px #62e6ad;
+    }
+
+    .little-note {
+      margin: 16px auto 26px;
+      font-family: var(--font-romantic);
+      color: #f4edf7;
+      font-size: clamp(25px, 4vw, 31px);
+      line-height: 1.45;
+      max-width: 440px;
+    }
+
+    .gift-button {
+      max-width: 100%;
+      border: 2px solid #f9d9f0;
+      background: linear-gradient(135deg, #ff78bd, #b74d9e);
+      color: white;
+      padding: 18px 25px;
+      font-family: var(--font-pixel-ui);
+      font-size: 12px;
+      line-height: 1.8;
+      cursor: pointer;
+      box-shadow: 0 0 12px #ff8fca, 4px 4px 0 #713d78;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .gift-button:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 0 22px #ff9bd4, 4px 4px 0 #713d78;
+    }
+
+    .gift-button:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 5px;
+    }
+
+    .gift-button:active {
+      transform: translateY(2px);
+    }
+
+    .gift-button:disabled {
+      cursor: default;
+    }
+
+    .letter {
+      display: none;
+      width: min(100%, 570px);
+      font-family: var(--font-romantic);
+      margin: 30px auto 25px;
+      padding: 28px 24px;
+      max-width: 570px;
+      border-inline: 1px solid rgba(157, 184, 202, .28);
+      background: transparent;
+      box-shadow: none;
+      text-align: left;
+      animation: letterAppear .9s ease both;
+      scroll-margin-block: 24px;
+    }
+
+    .letter.show {
+      display: block;
+    }
+
+    @keyframes letterAppear {
+      from { opacity: 0; transform: translateY(25px) scale(.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .letter-heading {
+      font-family: var(--font-romantic);
+      text-align: center;
+      color: #ffc4e8;
+      font-size: 38px;
+      margin-bottom: 22px;
+      text-shadow: 0 0 10px #ff7fc7;
+    }
+
+    .letter-heading span {
+      color: #ff79c7;
+      padding: 0 5px;
+    }
+
+    .letter p {
+      max-width: 52ch;
+      margin-inline: auto;
+      font-family: var(--font-reading);
+      color: #f7efff;
+      font-size: 21px;
+      line-height: 1.85;
+      margin-bottom: 18px;
+    }
+
+    .letter .sign {
+      font-family: var(--font-romantic);
+      text-align: center;
+      color: #ffc3e6;
+      font-size: 31px;
+      line-height: 1.8;
+      margin-top: 24px;
+      text-shadow: 0 0 9px #ff75c4;
+    }
+
+    .heart-divider {
+      font-family: var(--font-romantic);
+      text-align: center;
+      color: #ff8fca;
+      font-size: 24px;
+      letter-spacing: 8px;
+      margin: 14px 0;
+      text-shadow: 0 0 10px #ff5eb9;
+    }
+
+    footer {
+      padding: 38px 0 10px;
+      color: #bdb1d7;
+      font-family: var(--font-complement);
+      font-size: 7px;
+      line-height: 2.4;
+      letter-spacing: 1px;
+    }
+
+    .footer-heart {
+      color: #ff8fca;
+      font-size: 15px;
+      text-shadow: 0 0 10px #ff69bb;
+    }
+
+    @media (max-width: 480px) {
+      .page { width: 92%; padding: 28px 0 30px; }
+      .pixel-title-wrap { margin-top: 10px; }
+      .tree-area { width: min(100%, 430px); }
+      .letter { padding: 23px 18px; }
+      .letter p { font-size: 20px; }
+      .letter-heading { font-size: 34px; }
+      .letter .sign { font-size: 28px; }
+      .little-note { font-size: 25px; }
+      .subtitle { font-size: 29px; }
+      .tiny-label { font-size: 7px; }
+      .gift-button { font-size: 10px; padding: 17px 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <div id="snow-back" aria-hidden="true"></div>
+  <div id="snow" aria-hidden="true"></div>
+  <div id="hearts" aria-hidden="true"></div>
+
+  <main class="page">
+    <div class="tiny-label">✦ 24 · 12 · 2026 ✦</div>
+
+    <h1 class="pixel-title-wrap"><canvas id="pixelTitle" width="900" height="190" role="img" aria-label="Mi Amorcito">Mi Amorcito</canvas></h1>
+    <p class="subtitle">♡ Merry Christmas ♡</p>
+
+    <div class="tree-area">
+      <canvas id="christmasTree" width="700" height="850" role="img"
+        aria-label="Árbol de Navidad pixelado verde con estrella, adornos luminosos, destellos y nieve animada">
+        Árbol de Navidad pixelado con estrella y nieve.
+      </canvas>
+    </div>
+
+    <p class="tree-caption">★ Our Little Christmas ★</p>
+
+    <p class="little-note">
+      Una Navidad llena de amor, magia y pequeños momentos contigo. ♡
+    </p>
+
+    <button class="gift-button" id="openGift" aria-controls="letter">
+      ♡ Abrir mi regalito ♡
+    </button>
+
+    <article class="letter" id="letter" aria-labelledby="letterHeading">
+      <h2 class="letter-heading" id="letterHeading">
+        <span>♥</span> Para mi amorcito <span>♥</span>
+      </h2>
+
+      <div class="heart-divider">♡ ♥ ♡ ♥ ♡</div>
+
+      <p><strong>Mi amorcito:</strong></p>
+
+      <p>
+        En estas fechas tan especiales recordamos el nacimiento de Jesús,
+        quien es el primer y más grande regalo de amor que recibimos.
+        Le doy gracias a Dios por su amor y por permitirme compartir
+        momentos tan bonitos contigo.
+      </p>
+
+      <p>
+        Esta Navidad es muy especial porque es nuestra primera Navidad
+        juntos. Espero que tu corazón esté lleno de alegría, paz y mucho
+        amor. Deseo que sigamos creando recuerdos hermosos y que nunca
+        nos falten motivos para sonreír.
+      </p>
+
+      <p>
+        Gracias por ser parte de mi vida y por hacer que esta Navidad
+        tenga un significado aún más bonito para mí.
+      </p>
+
+      <p>
+        Que Jesús bendiga tu vida, tus sueños y todo lo que venga
+        para nosotros.
+      </p>
+
+      <div class="heart-divider">♡ ♥ ♡ ♥ ♡</div>
+
+      <p class="sign">
+        Te Amo Muchísimo ♡<br>
+        Con Todo Mi Amor
+      </p>
+    </article>
+
+    <footer>
+      <div class="footer-heart">♥ ♡ ♥</div>
+      Made with love<br>
+      Christmas 2026
+    </footer>
+  </main>
+
+  <script>
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // NIEVE PIXELADA
+    const snowContainer = document.getElementById("snow");
+    const snowBackContainer = document.getElementById("snow-back");
+
+    function createSnow() {
+      const snow = document.createElement("span");
+      snow.className = "snowflake";
+      snow.style.left = Math.random() * 100 + "vw";
+      snow.style.setProperty("--drift", (Math.random() * 140 - 70) + "px");
+      snow.style.animationDuration = (7 + Math.random() * 8) + "s";
+      snow.style.opacity = 0.35 + Math.random() * 0.65;
+
+      const size = 3 + Math.random() * 4;
+      snow.style.width = size + "px";
+      snow.style.height = size + "px";
+
+      const behindTree = Math.random() < 0.48;
+      (behindTree ? snowBackContainer : snowContainer).appendChild(snow);
+      window.setTimeout(() => snow.remove(), 16000);
+    }
+
+    if (!reduceMotion) {
+      for (let i = 0; i < 35; i++) {
+        window.setTimeout(createSnow, i * 120);
+      }
+      window.setInterval(createSnow, 350);
+    }
+
+    // CORAZONES PIXEL ART FLOTANTES
+    const heartsContainer = document.getElementById("hearts");
+    const heartColors = ["#ffb6dc", "#ff3d8f", "#c9184a", "#ffffff", "#e8edff"];
+    const heartPixels = [
+      [0, 1], [0, 2], [0, 4], [0, 5],
+      [1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6],
+      [2, 0], [2, 1], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6],
+      [3, 1], [3, 2], [3, 3], [3, 4], [3, 5],
+      [4, 2], [4, 3], [4, 4],
+      [5, 3]
+    ];
+
+    function createHeart() {
+      const heart = document.createElement("span");
+      heart.className = "floating-heart";
+      heart.setAttribute("aria-hidden", "true");
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.setProperty("--heart-color", heartColors[Math.floor(Math.random() * heartColors.length)]);
+      heart.style.setProperty("--heart-size", (14 + Math.random() * 24) + "px");
+      heart.style.setProperty("--heart-duration", (10 + Math.random() * 10) + "s");
+      heart.style.setProperty("--heart-drift", (Math.random() * 140 - 70) + "px");
+
+      heartPixels.forEach(([row, column]) => {
+        const pixel = document.createElement("i");
+        pixel.className = "heart-pixel";
+        pixel.style.gridRow = row + 1;
+        pixel.style.gridColumn = column + 1;
+        heart.appendChild(pixel);
+      });
+
+      heartsContainer.appendChild(heart);
+      window.setTimeout(() => heart.remove(), 21000);
+    }
+
+    if (!reduceMotion) {
+      for (let i = 0; i < 12; i++) {
+        window.setTimeout(createHeart, i * 500);
+      }
+      window.setInterval(createHeart, 900);
+    }
+
+    // ABRIR CARTITA
+    const openButton = document.getElementById("openGift");
+    const letter = document.getElementById("letter");
+
+    openButton.addEventListener("click", () => {
+      letter.classList.add("show");
+      openButton.textContent = "♡ Mi regalito para ti ♡";
+      openButton.disabled = true;
+
+      window.setTimeout(() => {
+        letter.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+      }, 150);
+    });
+  </script>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("pixelTitle");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      function paintPixelTitle() {
+        const low = document.createElement("canvas");
+        low.width = 180;
+        low.height = 38;
+        const c = low.getContext("2d");
+        c.clearRect(0, 0, low.width, low.height);
+        c.fillStyle = "#fff4d5";
+        c.textAlign = "center";
+        c.textBaseline = "middle";
+        c.font = '42px "Great Vibes", cursive';
+        c.shadowColor = "rgba(255, 214, 130, .55)";
+        c.shadowBlur = 2;
+        c.fillText("Mi Amorcito", 90, 20, 176);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(low, 0, 0, canvas.width, canvas.height);
+      }
+
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(paintPixelTitle);
+      else window.addEventListener("load", paintPixelTitle);
+      window.addEventListener("resize", paintPixelTitle);
+    })();
+  </script>
+
+<script>
+"use strict";
+
+    (() => {
+      const canvas = document.getElementById("christmasTree");
+      const ctx = canvas.getContext("2d", { alpha: true });
+      if (!ctx) {
+        canvas.setAttribute("aria-label", "MERRY CHRISTMAS");
+        return;
+      }
+
+      const W = 700;
+      const H = 850;
+      const CELL = 14;
+      const centerX = W / 2;
+      const treeTop = 145;
+      const rowCount = 31;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const greens = ["#075239", "#096342", "#08724a", "#13805a", "#128a65", "#27977a"];
+      const lightPalette = ["#fff2c2", "#ffd889", "#a9efff", "#ffb9d1", "#d4b8ff"];
+      const blocks = [];
+      const frost = [];
+      const snow = [];
+      const motes = [];
+      const stars = [];
+
+      let frameId = 0;
+      let animationStart = 0;
+      let lastFrame = 0;
+      let pixelRatio = 1;
+
+      function random(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      function hash(x, y) {
+        const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+        return n - Math.floor(n);
+      }
+
+      function makeTree() {
+        for (let row = 0; row < rowCount; row++) {
+          const halfWidth = Math.floor((row + 2) * .58);
+          const branchLayer = Math.floor(row / 6);
+          const layerProgress = row - branchLayer * 6;
+
+          for (let col = -halfWidth; col <= halfWidth; col++) {
+            const edge = Math.abs(col);
+            const irregularity = hash(row, col) > .84 ? 1 : 0;
+            const branchTip = (layerProgress === 4 || layerProgress === 5) &&
+              edge > Math.max(1, Math.floor(halfWidth * .66) - irregularity);
+            const notched = layerProgress === 0 && edge > 1 &&
+              hash(row + 12, col) > .48;
+            if (branchTip || notched) continue;
+
+            const value = hash(row + 2, col + 19);
+            blocks.push({
+              x: centerX + col * CELL + (hash(col, row + 50) - .5) * 2,
+              y: treeTop + row * CELL,
+              color: greens[Math.floor(value * greens.length)],
+              delay: .82 + row * .066 + hash(col + 40, row) * .14,
+              lightColor: lightPalette[Math.floor(hash(col + 90, row + 8) * lightPalette.length)],
+              light: hash(row * 13 + 7, col * 7 - 3) > .946,
+              crystal: hash(row + 22, col - 31) > .89
+            });
+          }
+        }
+      }
+
+      function makeEffects() {
+        blocks.forEach((block, index) => {
+          if (index % 2 !== 0) return;
+          frost.push({
+            fromX: random(35, W - 35),
+            fromY: random(80, H - 130),
+            toX: block.x + CELL / 2,
+            toY: block.y + CELL / 2,
+            delay: random(.05, 1.05),
+            duration: random(1.05, 2.25),
+            size: random(1.2, 2.5),
+            phase: random(0, Math.PI * 2)
+          });
+        });
+
+        for (let i = 0; i < 88; i++) {
+          snow.push({
+            x: random(10, W - 10), y: random(0, H),
+            size: random(.8, 2.1), speed: random(15, 42),
+            drift: random(7, 20), phase: random(0, Math.PI * 2),
+            front: Math.random() > .5
+          });
+        }
+
+        for (let i = 0; i < 34; i++) {
+          motes.push({
+            x: random(65, W - 65), y: random(105, 735),
+            size: random(1.2, 2.7), phase: random(0, Math.PI * 2),
+            speed: random(.5, 1.2)
+          });
+        }
+
+        for (let i = 0; i < 28; i++) {
+          stars.push({
+            x: random(45, W - 45), y: random(55, 675),
+            size: random(1.2, 2.4), phase: random(0, Math.PI * 2),
+            speed: random(.3, .75)
+          });
+        }
+      }
+
+      function resizeCanvas() {
+        const maxPixelRatio = window.innerWidth <= 600 ? 1 : 1.5;
+        pixelRatio = Math.min(window.devicePixelRatio || 1, maxPixelRatio);
+        canvas.width = Math.round(W * pixelRatio);
+        canvas.height = Math.round(H * pixelRatio);
+        ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      }
+
+      function easeOut(value) {
+        const t = Math.max(0, Math.min(1, value));
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function drawFrost(time) {
+        frost.forEach((particle) => {
+          const progress = easeOut((time - particle.delay) / particle.duration);
+          if (progress >= 1) return;
+          const sway = Math.sin(time * 2.1 + particle.phase) * (1 - progress) * 22;
+          const x = particle.fromX + (particle.toX - particle.fromX) * progress + sway;
+          const y = particle.fromY + (particle.toY - particle.fromY) * progress;
+          ctx.globalAlpha = Math.sin(Math.PI * progress) * .76;
+          ctx.fillStyle = "#c8f7ff";
+          ctx.shadowColor = "#8cecff";
+          ctx.shadowBlur = 8;
+          ctx.fillRect(x, y, particle.size, particle.size);
+        });
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
+      }
+
+      function drawBlock(block, time) {
+        const progress = easeOut((time - block.delay) / .4);
+        if (progress <= 0) return;
+
+        const size = CELL - 1;
+        const inset = size * (1 - progress) / 2;
+        const x = block.x + inset;
+        const y = block.y + inset;
+        const side = size - inset * 2;
+
+        ctx.globalAlpha = progress;
+        ctx.fillStyle = "#021d19";
+        ctx.fillRect(x + 1.5, y + 2, side, side);
+        ctx.fillStyle = block.color;
+        ctx.fillRect(x, y, side, side);
+        ctx.fillStyle = "rgba(178, 255, 224, .19)";
+        ctx.fillRect(x, y, side, Math.max(1, side * .14));
+        ctx.fillStyle = "rgba(0, 11, 19, .23)";
+        ctx.fillRect(x, y + side - Math.max(1, side * .16), side, Math.max(1, side * .16));
+
+        if (block.crystal) {
+          ctx.fillStyle = "rgba(133, 239, 226, .28)";
+          ctx.fillRect(x + side * .65, y + side * .2, Math.max(1, side * .14), Math.max(1, side * .28));
+        }
+
+        if (block.light && progress > .85) {
+          const pulse = .74 + Math.sin(time * 2.5 + block.x * .04) * .16;
+          ctx.globalAlpha = progress * pulse;
+          ctx.fillStyle = block.lightColor;
+          ctx.shadowColor = block.lightColor;
+          ctx.shadowBlur = 8;
+          ctx.fillRect(block.x + CELL * .34, block.y + CELL * .34, 4.5, 4.5);
+          ctx.shadowBlur = 0;
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function drawPixelStar(x, y, unit, time, alpha, color) {
+        const shape = ["00100", "00100", "11111", "01110", "00100"];
+        ctx.save();
+        ctx.globalAlpha = alpha * (.8 + Math.sin(time * 1.8 + x) * .16);
+        ctx.fillStyle = color;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 12;
+        shape.forEach((line, row) => {
+          for (let col = 0; col < line.length; col++) {
+            if (line[col] === "1") ctx.fillRect(x + col * unit, y + row * unit, unit, unit);
+          }
+        });
+        ctx.restore();
+      }
+
+      function drawHeart(x, y, unit, time, alpha) {
+        const shape = ["01100110", "11111111", "11111111", "01111110", "00111100", "00011000"];
+        const pulse = 1 + Math.sin(time * 1.35 + x) * .035;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(x, y);
+        ctx.scale(pulse, pulse);
+        ctx.fillStyle = "#f3a5d0";
+        ctx.shadowColor = "#ed8bc4";
+        ctx.shadowBlur = 8;
+        shape.forEach((line, row) => {
+          for (let col = 0; col < line.length; col++) {
+            if (line[col] === "1") ctx.fillRect(col * unit, row * unit, unit, unit);
+          }
+        });
+        ctx.restore();
+      }
+
+      const ornaments = [
+        { x: 271, y: 292, type: "star", row: 9 },
+        { x: 390, y: 362, type: "heart", row: 14 },
+        { x: 230, y: 432, type: "heart", row: 19 },
+        { x: 343, y: 502, type: "star", row: 24 }
+      ];
+
+      function drawOrnaments(time) {
+        ornaments.forEach((ornament) => {
+          const reveal = Math.max(0, Math.min(1, (time - (.82 + ornament.row * .066 + .38)) / .5));
+          if (ornament.type === "heart") {
+            drawHeart(ornament.x, ornament.y, 3, time, reveal);
+          } else {
+            drawPixelStar(ornament.x, ornament.y, 3, time, reveal, "#ffe8a6");
+          }
+        });
+      }
+
+      function drawTopStar(time) {
+        const alpha = easeOut((time - 3.55) / .82);
+        drawPixelStar(centerX - 17, 81, 7, time, alpha, "#fff0b0");
+        if (alpha > 0) {
+          ctx.save();
+          ctx.globalAlpha = alpha * .48;
+          ctx.fillStyle = "#c9f5ff";
+          ctx.shadowColor = "#a9efff";
+          ctx.shadowBlur = 20;
+          ctx.fillRect(centerX - 1, 65, 2, 32);
+          ctx.fillRect(centerX - 16, 80, 32, 2);
+          ctx.restore();
+        }
+      }
+
+      function drawSnow(delta, time, front) {
+        ctx.fillStyle = "#e5f7ff";
+        ctx.shadowColor = "#c4efff";
+        ctx.shadowBlur = 6;
+        snow.forEach((flake) => {
+          if (flake.front !== front) return;
+          flake.y += flake.speed * delta;
+          flake.x += Math.sin(time * .65 + flake.phase) * flake.drift * delta;
+          if (flake.y > H + 4) {
+            flake.y = -4;
+            flake.x = random(0, W);
+          }
+          if (flake.x < -4) flake.x = W + 4;
+          if (flake.x > W + 4) flake.x = -4;
+          ctx.globalAlpha = .24 + (flake.size / 2.1) * .4;
+          ctx.fillRect(flake.x, flake.y, flake.size, flake.size);
+        });
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
+      }
+
+      function drawMotes(time) {
+        motes.forEach((mote) => {
+          ctx.globalAlpha = Math.max(0, Math.sin(time * mote.speed + mote.phase)) * .52;
+          ctx.fillStyle = "#d8faff";
+          ctx.shadowColor = "#8feaff";
+          ctx.shadowBlur = 9;
+          ctx.fillRect(
+            mote.x + Math.sin(time * .35 + mote.phase) * 7,
+            mote.y + Math.cos(time + mote.phase) * 5,
+            mote.size,
+            mote.size
+          );
+        });
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
+      }
+
+      function drawStars(time) {
+        stars.forEach((star) => {
+          ctx.globalAlpha = Math.max(0, Math.sin(time * star.speed + star.phase)) * .62;
+          ctx.fillStyle = "#c9f5ff";
+          ctx.fillRect(star.x, star.y, star.size, star.size);
+        });
+        ctx.globalAlpha = 1;
+      }
+
+      const glyphs = {
+        M: ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
+        E: ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
+        R: ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
+        Y: ["10001", "10001", "01010", "00100", "00100", "00100", "00100"],
+        C: ["01111", "10000", "10000", "10000", "10000", "10000", "01111"],
+        H: ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
+        I: ["11111", "00100", "00100", "00100", "00100", "00100", "11111"],
+        S: ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
+        T: ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+        A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"]
+      };
+
+      function drawWord(word, y, size, alpha, time) {
+        const step = size * 1.28;
+        const charAdvance = step * 6;
+        const width = word.length * charAdvance - step;
+        let x = (W - width) / 2;
+
+        ctx.save();
+        for (const character of word) {
+          glyphs[character].forEach((line, row) => {
+            for (let col = 0; col < line.length; col++) {
+              if (line[col] !== "1") continue;
+              const shimmer = .9 + Math.sin(time * 1.4 + row * .3 + col * .2) * .07;
+              ctx.globalAlpha = alpha * shimmer;
+              ctx.fillStyle = "#eafaff";
+              ctx.shadowColor = "#8bdfff";
+              ctx.shadowBlur = 9;
+              ctx.fillRect(x + col * step, y + row * step, size, size);
+              ctx.fillStyle = "rgba(255,255,255,.62)";
+              ctx.shadowBlur = 0;
+              ctx.fillRect(x + col * step, y + row * step, size * .28, size * .28);
+            }
+          });
+          x += charAdvance;
+        }
+        ctx.restore();
+      }
+
+      function drawTitle(time) {
+        const alpha = easeOut((time - 4.55) / 1.1);
+        drawWord("MERRY", 674, 7, alpha, time);
+        drawWord("CHRISTMAS", 738, 5, alpha, time);
+      }
+
+      function drawFrame(time, delta) {
+        ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+        if (!reducedMotion.matches) drawSnow(delta, time, false);
+        drawStars(time);
+        drawFrost(time);
+        blocks.forEach((block) => drawBlock(block, time));
+        drawOrnaments(time);
+        drawTopStar(time);
+        if (!reducedMotion.matches) drawMotes(time);
+        if (!reducedMotion.matches) drawSnow(delta, time, true);
+        // Título renderizado aparte con caligrafía pixelada.
+      }
+
+      function animate(now) {
+        if (now - lastFrame < 1000 / 30) {
+          frameId = window.requestAnimationFrame(animate);
+          return;
+        }
+        const delta = Math.min((now - lastFrame) / 1000, .05);
+        lastFrame = now;
+        drawFrame((now - animationStart) / 1000, delta);
+        frameId = window.requestAnimationFrame(animate);
+      }
+
+      function startAnimation() {
+        window.cancelAnimationFrame(frameId);
+        if (reducedMotion.matches) {
+          drawFrame(8, 0);
+          return;
+        }
+        animationStart = performance.now();
+        lastFrame = animationStart;
+        frameId = window.requestAnimationFrame(animate);
+      }
+
+      makeTree();
+      makeEffects();
+      resizeCanvas();
+      startAnimation();
+
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+      reducedMotion.addEventListener("change", startAnimation);
+    })();
+</script>
+</body>
+</html>
